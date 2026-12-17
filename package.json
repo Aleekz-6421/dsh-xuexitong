@@ -1,0 +1,44 @@
+{
+  "name": "@local/dsh-xuexitong",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Chaoxing / XueXiTong (学习通) driver for DeepSeek Harness: a dedicated real Edge session (CDP) that scans pending chapter task points and completes them in batch (video at 1x, PDF scroll), reads/answers every question type (single/multi/true-false/matching/ordering/fill-in-blank/UEditor), verifies answers, and refuses to submit while any question is unanswered.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "chaoxing",
+    "xuexitong",
+    "学习通",
+    "超星",
+    "browser-automation",
+    "cdp"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "scripts",
+    "test"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node scripts/check-tool-schemas.mjs",
+    "test": "node test/synthetic-dom.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

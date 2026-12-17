@@ -1,0 +1,7 @@
+# @local/dsh-xuexitong — bundle patch.
+# One row: the plugin registers its own tools on the Host tool registry and
+# nothing else. It starts no background process; the Edge it drives is started
+# on demand by `xuexitong_launch` and lives in its own user-data directory.
+- insert:
+    - id: xuexitong-tools
+      name: '@local/dsh-xuexitong'
